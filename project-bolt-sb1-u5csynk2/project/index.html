@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLearn - Learning Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-background"></div>
+        <div class="login-overlay"></div>
+        
+        <div class="login-content">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>EcoLearn</span>
+                    </div>
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to continue your learning journey</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" id="signupLink">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="dashboard-container" style="display: none;">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>EcoLearn</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search courses, quizzes, or topics...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                
+                <div class="user-profile" id="userProfile">
+                    <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop" alt="Profile">
+                    <span>John Doe</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                
+                <div class="hamburger-menu" id="hamburgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-page="quizzes">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Quizzes</span>
+                    </li>
+                    <li class="nav-item" data-page="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </li>
+                    <li class="nav-item" data-page="ecopoints">
+                        <i class="fas fa-leaf"></i>
+                        <span>Eco-Points</span>
+                    </li>
+                    <li class="nav-item" data-page="leaderboard">
+                        <i class="fas fa-trophy"></i>
+                        <span>Leaderboard</span>
+                    </li>
+                    <li class="nav-item" data-page="learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Learning Modules</span>
+                    </li>
+                    <li class="nav-item" data-page="challenges">
+                        <i class="fas fa-tasks"></i>
+                        <span>Challenges</span>
+                    </li>
+                    <li class="nav-item" data-page="badges">
+                        <i class="fas fa-medal"></i>
+                        <span>Badges & Rewards</span>
+                    </li>
+                    <li class="nav-item" data-page="community">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                    </li>
+                    <li class="nav-item" data-page="analytics">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" class="content-section active">
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your learning progress overview.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Courses Completed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2,450</h3>
+                            <p>Eco-Points Earned</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>8</h3>
+                            <p>Badges Unlocked</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>#3</h3>
+                            <p>Leaderboard Rank</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Completed "Climate Change Basics"</h4>
+                                    <p>2 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Earned "Eco Warrior" Badge</h4>
+                                    <p>1 day ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Joined "Green Living" Community</h4>
+                                    <p>3 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-overview">
+                        <h2>Learning Progress</h2>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Renewable Energy</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Sustainable Living</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Environmental Science</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes Content -->
+            <div id="quizzesContent" class="content-section">
+                <div class="page-header">
+                    <h1>Quizzes</h1>
+                    <p>Test your knowledge with interactive quizzes</p>
+                </div>
+                
+                <div class="quiz-grid">
+                    <div class="quiz-card">
+                        <div class="quiz-image">
+                            <img src="https://images.pexels.com/photos/414837/pexels-photo-414837.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Climate Quiz">
+                        </div>
+                        <div class="quiz-content">
+                            <h3>Climate Change Fundamentals</h3>
+                            <p>Test your understanding of climate science basics</p>
+                            <div class="quiz-meta">
+                                <span><i class="fas fa-clock"></i> 15 min</span>
+                                <span><i class="fas fa-question"></i> 20 questions</span>
+                            </div>
+                            <button class="quiz-btn">Start Quiz</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-card">
+                        <div class="quiz-image">
+                            <img src="https://images.pexels.com/photos/9800029/pexels-photo-9800029.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Renewable Energy Quiz">
+                        </div>
+                        <div class="quiz-content">
+                            <h3>Renewable Energy Systems</h3>
+                            <p>Explore solar, wind, and other renewable technologies</p>
+                            <div class="quiz-meta">
+                                <span><i class="fas fa-clock"></i> 20 min</span>
+                                <span><i class="fas fa-question"></i> 25 questions</span>
+                            </div>
+                            <button class="quiz-btn">Start Quiz</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-card">
+                        <div class="quiz-image">
+                            <img src="https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Sustainability Quiz">
+                        </div>
+                        <div class="quiz-content">
+                            <h3>Sustainable Living Practices</h3>
+                            <p>Learn about eco-friendly lifestyle choices</p>
+                            <div class="quiz-meta">
+                                <span><i class="fas fa-clock"></i> 12 min</span>
+                                <span><i class="fas fa-question"></i> 15 questions</span>
+                            </div>
+                            <button class="quiz-btn">Start Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div id="profileContent" class="content-section">
+                <div class="page-header">
+                    <h1>User Profile</h1>
+                    <p>Manage your account and learning preferences</p>
+                </div>
+                
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop" alt="Profile">
+                            <button class="edit-avatar"><i class="fas fa-camera"></i></button>
+                        </div>
+                        <div class="profile-info">
+                            <h2>John Doe</h2>
+                            <p>Environmental Science Student</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-number">2,450</span>
+                                    <span class="stat-label">Eco-Points</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Courses</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">8</span>
+                                    <span class="stat-label">Badges</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <h3>Personal Information</h3>
+                        <form class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" value="John">
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" value="Doe">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="john.doe@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea rows="3">Passionate about environmental conservation and sustainable living.</textarea>
+                            </div>
+                            <button type="submit" class="save-btn">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eco-Points & Leaderboard Content -->
+            <div id="ecopointsContent" class="content-section">
+                <div class="page-header">
+                    <h1>Eco-Points & Leaderboard</h1>
+                    <p>Track your environmental impact and compete with others</p>
+                </div>
+                
+                <div class="ecopoints-grid">
+                    <div class="points-overview">
+                        <div class="points-card">
+                            <div class="points-header">
+                                <h2>Your Eco-Points</h2>
+                                <div class="points-total">2,450</div>
+                            </div>
+                            <div class="points-breakdown">
+                                <div class="point-item">
+                                    <span>Quiz Completions</span>
+                                    <span>+1,200</span>
+                                </div>
+                                <div class="point-item">
+                                    <span>Challenge Wins</span>
+                                    <span>+800</span>
+                                </div>
+                                <div class="point-item">
+                                    <span>Community Participation</span>
+                                    <span>+450</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="leaderboard">
+                        <h2>Global Leaderboard</h2>
+                        <div class="leaderboard-list">
+                            <div class="leaderboard-item rank-1">
+                                <div class="rank">1</div>
+                                <div class="user-info">
+                                    <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="User">
+                                    <span>Sarah Green</span>
+                                </div>
+                                <div class="points">3,890</div>
+                            </div>
+                            
+                            <div class="leaderboard-item rank-2">
+                                <div class="rank">2</div>
+                                <div class="user-info">
+                                    <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="User">
+                                    <span>Mike Earth</span>
+                                </div>
+                                <div class="points">3,120</div>
+                            </div>
+                            
+                            <div class="leaderboard-item rank-3 current-user">
+                                <div class="rank">3</div>
+                                <div class="user-info">
+                                    <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="User">
+                                    <span>John Doe (You)</span>
+                                </div>
+                                <div class="points">2,450</div>
+                            </div>
+                            
+                            <div class="leaderboard-item">
+                                <div class="rank">4</div>
+                                <div class="user-info">
+                                    <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="User">
+                                    <span>Emma Nature</span>
+                                </div>
+                                <div class="points">2,180</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Modules Content -->
+            <div id="learningContent" class="content-section">
+                <div class="page-header">
+                    <h1>Gamified Learning Modules</h1>
+                    <p>Interactive courses designed to make learning fun and engaging</p>
+                </div>
+                
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.pexels.com/photos/414837/pexels-photo-414837.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Climate Module">
+                        </div>
+                        <div class="module-content">
+                            <div class="module-badge">Beginner</div>
+                            <h3>Climate Science Fundamentals</h3>
+                            <p>Understanding the basics of climate change and global warming</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                                <span>75% Complete</span>
+                            </div>
+                            <button class="module-btn">Continue Learning</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.pexels.com/photos/9800029/pexels-photo-9800029.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Energy Module">
+                        </div>
+                        <div class="module-content">
+                            <div class="module-badge">Intermediate</div>
+                            <h3>Renewable Energy Systems</h3>
+                            <p>Explore solar, wind, and hydroelectric power generation</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <span>45% Complete</span>
+                            </div>
+                            <button class="module-btn">Continue Learning</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Sustainability Module">
+                        </div>
+                        <div class="module-content">
+                            <div class="module-badge">Advanced</div>
+                            <h3>Sustainable Business Practices</h3>
+                            <p>Learn how businesses can adopt eco-friendly operations</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 20%"></div>
+                                </div>
+                                <span>20% Complete</span>
+                            </div>
+                            <button class="module-btn">Start Learning</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenges Content -->
+            <div id="challengesContent" class="content-section">
+                <div class="page-header">
+                    <h1>Task Challenges</h1>
+                    <p>Complete real-world environmental challenges and earn rewards</p>
+                </div>
+                
+                <div class="challenges-grid">
+                    <div class="challenge-card active">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <div class="challenge-status">Active</div>
+                        </div>
+                        <h3>30-Day Recycling Challenge</h3>
+                        <p>Track your recycling habits for 30 consecutive days</p>
+                        <div class="challenge-progress">
+                            <div class="progress-circle">
+                                <svg viewBox="0 0 36 36">
+                                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e5e7eb" stroke-width="2"/>
+                                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="60, 100"/>
+                                </svg>
+                                <div class="progress-text">60%</div>
+                            </div>
+                            <div class="progress-details">
+                                <span>18/30 days completed</span>
+                                <span>+500 Eco-Points</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-card">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">
+                                <i class="fas fa-bicycle"></i>
+                            </div>
+                            <div class="challenge-status">Available</div>
+                        </div>
+                        <h3>Green Commute Week</h3>
+                        <p>Use eco-friendly transportation for one week</p>
+                        <div class="challenge-reward">
+                            <i class="fas fa-gift"></i>
+                            <span>+300 Eco-Points</span>
+                        </div>
+                        <button class="challenge-btn">Join Challenge</button>
+                    </div>
+                    
+                    <div class="challenge-card completed">
+                        <div class="challenge-header">
+                            <div class="challenge-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="challenge-status">Completed</div>
+                        </div>
+                        <h3>Energy Saving Challenge</h3>
+                        <p>Reduce household energy consumption by 20%</p>
+                        <div class="challenge-reward earned">
+                            <i class="fas fa-check-circle"></i>
+                            <span>+400 Eco-Points Earned</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges & Rewards Content -->
+            <div id="badgesContent" class="content-section">
+                <div class="page-header">
+                    <h1>Badges & Rewards</h1>
+                    <p>Showcase your achievements and unlock new rewards</p>
+                </div>
+                
+                <div class="badges-container">
+                    <div class="earned-badges">
+                        <h2>Earned Badges</h2>
+                        <div class="badges-grid">
+                            <div class="badge-card earned">
+                                <div class="badge-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <h3>Eco Beginner</h3>
+                                <p>Complete your first environmental course</p>
+                                <div class="badge-date">Earned 2 weeks ago</div>
+                            </div>
+                            
+                            <div class="badge-card earned">
+                                <div class="badge-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <h3>Green Warrior</h3>
+                                <p>Earn 1,000 Eco-Points</p>
+                                <div class="badge-date">Earned 1 week ago</div>
+                            </div>
+                            
+                            <div class="badge-card earned">
+                                <div class="badge-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h3>Quiz Master</h3>
+                                <p>Score 90% or higher on 5 quizzes</p>
+                                <div class="badge-date">Earned 3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="locked-badges">
+                        <h2>Locked Badges</h2>
+                        <div class="badges-grid">
+                            <div class="badge-card locked">
+                                <div class="badge-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <h3>Eco Champion</h3>
+                                <p>Reach the top 3 on the leaderboard</p>
+                                <div class="badge-requirement">Almost there!</div>
+                            </div>
+                            
+                            <div class="badge-card locked">
+                                <div class="badge-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>Community Leader</h3>
+                                <p>Help 10 community members</p>
+                                <div class="badge-requirement">3/10 completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Content -->
+            <div id="communityContent" class="content-section">
+                <div class="page-header">
+                    <h1>Community Collaboration</h1>
+                    <p>Connect with fellow learners and share knowledge</p>
+                </div>
+                
+                <div class="community-grid">
+                    <div class="community-feed">
+                        <div class="feed-header">
+                            <h2>Recent Discussions</h2>
+                            <button class="new-post-btn">New Post</button>
+                        </div>
+                        
+                        <div class="feed-list">
+                            <div class="feed-item">
+                                <div class="feed-avatar">
+                                    <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="User">
+                                </div>
+                                <div class="feed-content">
+                                    <div class="feed-header-info">
+                                        <h4>Sarah Green</h4>
+                                        <span>2 hours ago</span>
+                                    </div>
+                                    <p>Just completed the Solar Energy module! The interactive simulations were amazing. Has anyone tried implementing solar panels at home?</p>
+                                    <div class="feed-actions">
+                                        <button><i class="fas fa-heart"></i> 12</button>
+                                        <button><i class="fas fa-comment"></i> 5</button>
+                                        <button><i class="fas fa-share"></i> Share</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="feed-item">
+                                <div class="feed-avatar">
+                                    <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop" alt="User">
+                                </div>
+                                <div class="feed-content">
+                                    <div class="feed-header-info">
+                                        <h4>Mike Earth</h4>
+                                        <span>5 hours ago</span>
+                                    </div>
+                                    <p>Looking for study partners for the Advanced Sustainability course. Anyone interested in forming a study group?</p>
+                                    <div class="feed-actions">
+                                        <button><i class="fas fa-heart"></i> 8</button>
+                                        <button><i class="fas fa-comment"></i> 3</button>
+                                        <button><i class="fas fa-share"></i> Share</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="community-sidebar">
+                        <div class="community-groups">
+                            <h3>Your Groups</h3>
+                            <div class="group-list">
+                                <div class="group-item">
+                                    <div class="group-icon">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <div class="group-info">
+                                        <h4>Green Living</h4>
+                                        <span>245 members</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="group-item">
+                                    <div class="group-icon">
+                                        <i class="fas fa-solar-panel"></i>
+                                    </div>
+                                    <div class="group-info">
+                                        <h4>Renewable Energy</h4>
+                                        <span>189 members</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trending-topics">
+                            <h3>Trending Topics</h3>
+                            <div class="topic-list">
+                                <div class="topic-item">#ClimateAction</div>
+                                <div class="topic-item">#SolarPower</div>
+                                <div class="topic-item">#ZeroWaste</div>
+                                <div class="topic-item">#GreenTech</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Content -->
+            <div id="analyticsContent" class="content-section">
+                <div class="page-header">
+                    <h1>Dashboard Analytics</h1>
+                    <p>Detailed insights into your learning progress and achievements</p>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Learning Streak</h3>
+                        <div class="streak-display">
+                            <div class="streak-number">15</div>
+                            <div class="streak-label">Days</div>
+                        </div>
+                        <p>Keep it up! You're on fire 🔥</p>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Weekly Progress</h3>
+                        <div class="chart-container">
+                            <div class="bar-chart">
+                                <div class="bar" style="height: 60%"><span>Mon</span></div>
+                                <div class="bar" style="height: 80%"><span>Tue</span></div>
+                                <div class="bar" style="height: 45%"><span>Wed</span></div>
+                                <div class="bar" style="height: 90%"><span>Thu</span></div>
+                                <div class="bar" style="height: 70%"><span>Fri</span></div>
+                                <div class="bar" style="height: 30%"><span>Sat</span></div>
+                                <div class="bar" style="height: 85%"><span>Sun</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Course Completion Rate</h3>
+                        <div class="completion-chart">
+                            <div class="completion-circle">
+                                <svg viewBox="0 0 36 36">
+                                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e5e7eb" stroke-width="3"/>
+                                    <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="85, 100"/>
+                                </svg>
+                                <div class="completion-text">85%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
